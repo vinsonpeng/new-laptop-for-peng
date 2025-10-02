@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacBook Pro - M3 Max</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #f5f5f7;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: #f5f5f7;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #f5f5f7;
+            text-decoration: none;
+            font-size: 14px;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #f5f5f7, #a1a1a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 28px;
+            color: #a1a1a6;
+            margin-bottom: 20px;
+        }
+
+        .hero .description {
+            font-size: 21px;
+            color: #86868b;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* Image Gallery Section */
+        .image-gallery {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Apple Fruit Section */
+        .apple-fruit-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .apple-fruit-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center/cover;
+            opacity: 0.1;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .apple-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .apple-fruit-section h2 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .apple-fruit-section p {
+            font-size: 21px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .apple-images {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .apple-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .apple-image:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .apple-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* MacBook Visual */
+        .macbook-container {
+            position: relative;
+            margin: 60px auto;
+            width: 800px;
+            height: 500px;
+            perspective: 1000px;
+        }
+
+        .macbook {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .macbook-screen {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 375px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 20px 20px 0 0;
+            border: 2px solid #333;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .macbook-screen::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            border-radius: 15px;
+        }
+
+        .screen-content {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            background: #000;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #00ff00;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 14px;
+        }
+
+        .macbook-base {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 200px;
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            border-radius: 0 0 20px 20px;
+            border: 2px solid #333;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .trackpad {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 80px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        /* Specifications Section */
+        .specs {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .specs h2 {
+            font-size: 48px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #f5f5f7;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .spec-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .spec-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .spec-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #f5f5f7;
+        }
+
+        .spec-card p {
+            font-size: 16px;
+            color: #a1a1a6;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            color: #007aff;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 122, 255, 0.1) 0%, rgba(0, 122, 255, 0.05) 100%);
+        }
+
+        .cta h2 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #f5f5f7;
+        }
+
+        .cta p {
+            font-size: 21px;
+            color: #a1a1a6;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #007aff, #0056b3);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 122, 255, 0.3);
+        }
+
+        /* Big Buy Button */
+        .big-buy-button {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 25px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .big-buy-button:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 30px 80px rgba(255, 107, 107, 0.6);
+            background: linear-gradient(45deg, #ff5252, #ff7979);
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                box-shadow: 0 20px 60px rgba(255, 107, 107, 0.4);
+            }
+            50% { 
+                box-shadow: 0 25px 70px rgba(255, 107, 107, 0.6);
+            }
+        }
+
+        .big-buy-button::before {
+            content: '🍎';
+            margin-right: 10px;
+            font-size: 28px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 122, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(0, 122, 255, 0.6); }
+        }
+
+        .macbook-screen {
+            animation: glow 4s ease-in-out infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .hero .subtitle {
+                font-size: 24px;
+            }
+            
+            .macbook-container {
+                width: 100%;
+                height: 300px;
+            }
+            
+            .macbook-screen {
+                width: 80%;
+                height: 60%;
+            }
+            
+            .macbook-base {
+                width: 90%;
+                height: 40%;
+            }
+            
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .apple-images {
+                gap: 15px;
+            }
+
+            .apple-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            .apple-fruit-section h2 {
+                font-size: 36px;
+            }
+
+            .big-buy-button {
+                padding: 20px 40px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">MacBook Pro</div>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#specs">Specifications</a></li>
+                <li><a href="#performance">Performance</a></li>
+                <li><a href="#design">Design</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>MacBook Pro</h1>
+            <div class="subtitle">M3 Max chip</div>
+            <p class="description">
+                The most powerful MacBook Pro ever built. Engineered specifically for Vinson Peng's 
+                conversation design and AI insights work at Versa AI. Perfect for handling large datasets, 
+                running AI models, and creating professional reports that demand uncompromising performance.
+            </p>
+        </div>
+    </section>
+
+    <!-- Image Gallery Section -->
+    <section class="image-gallery">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 48px; font-weight: 600; margin-bottom: 60px; color: #f5f5f7;">Apple Ecosystem</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="MacBook Pro">
+                    <div class="gallery-overlay">
+                        <h3>MacBook Pro</h3>
+                        <p>Professional performance for creators</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="iPhone">
+                    <div class="gallery-overlay">
+                        <h3>iPhone</h3>
+                        <p>Innovation in your pocket</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="iPad">
+                    <div class="gallery-overlay">
+                        <h3>iPad</h3>
+                        <p>Creativity unleashed</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Apple Watch">
+                    <div class="gallery-overlay">
+                        <h3>Apple Watch</h3>
+                        <p>Health and fitness companion</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AirPods">
+                    <div class="gallery-overlay">
+                        <h3>AirPods</h3>
+                        <p>Wireless freedom</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="iMac">
+                    <div class="gallery-overlay">
+                        <h3>iMac</h3>
+                        <p>All-in-one desktop</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apple Fruit Section -->
+    <section class="apple-fruit-section">
+        <div class="container">
+            <div class="apple-content">
+                <h2>From Fruit to Innovation</h2>
+                <p>Just like the apple that inspired our name, we believe in the power of simple, beautiful design that makes a lasting impact. 
+                   This MacBook Pro represents the perfect fusion of technology and creativity for Vinson Peng's work at Versa AI.</p>
+                <div class="apple-images">
+                    <div class="apple-image">
+                        <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Red Apple">
+                    </div>
+                    <div class="apple-image">
+                        <img src="https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Green Apple">
+                    </div>
+                    <div class="apple-image">
+                        <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Apple Slice">
+                    </div>
+                    <div class="apple-image">
+                        <img src="https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Apple Tree">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MacBook Visual -->
+    <section class="macbook-container">
+        <div class="macbook">
+            <div class="macbook-screen">
+                <div class="screen-content">
+                    <div>MacBook Pro M3 Max</div>
+                    <div>16-core CPU • 40-core GPU</div>
+                    <div>128GB Memory • 8TB Storage</div>
+                    <div>16.2" Liquid Retina XDR</div>
+                    <div style="margin-top: 20px; color: #007aff;">Built for Vinson Peng</div>
+                    <div style="color: #007aff;">Versa AI</div>
+                </div>
+            </div>
+            <div class="macbook-base">
+                <div class="trackpad"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specifications Section -->
+    <section class="specs" id="specs">
+        <div class="container">
+            <h2>Technical Specifications</h2>
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <h3>M3 Max Chip</h3>
+                    <p><span class="highlight">16-core CPU</span> with 12 performance cores and 4 efficiency cores</p>
+                    <p><span class="highlight">40-core GPU</span> for graphics-intensive tasks</p>
+                    <p><span class="highlight">16-core Neural Engine</span> for AI and machine learning</p>
+                    <p><em>Perfect for Vinson's conversation design workflows and AI model processing at Versa AI</em></p>
+                </div>
+                
+                <div class="spec-card">
+                    <h3>Memory & Storage</h3>
+                    <p><span class="highlight">128GB unified memory</span> for handling large datasets</p>
+                    <p><span class="highlight">8TB SSD storage</span> with lightning-fast access</p>
+                    <p>Up to 22 hours of battery life</p>
+                    <p><em>Ideal for Vinson's extensive conversation logs and AI model storage needs</em></p>
+                </div>
+                
+                <div class="spec-card">
+                    <h3>Display</h3>
+                    <p><span class="highlight">16.2-inch Liquid Retina XDR</span> display</p>
+                    <p>3456 × 2234 resolution with ProMotion</p>
+                    <p>1000 nits sustained brightness, 1600 nits peak</p>
+                    <p><em>Perfect for Vinson's detailed conversation design work and data visualization at Versa AI</em></p>
+                </div>
+                
+                <div class="spec-card">
+                    <h3>Connectivity</h3>
+                    <p>3x Thunderbolt 4 ports</p>
+                    <p>HDMI port, SDXC card slot</p>
+                    <p>MagSafe 3 charging, 3.5mm headphone jack</p>
+                    <p><em>Essential for Vinson's professional setup and external device connectivity at Versa AI</em></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Built for Vinson Peng at Versa AI</h2>
+            <p>Experience the power of M3 Max for conversation design, data analysis, and AI insights. 
+               This MacBook Pro is perfectly configured for Vinson's role as a Conversation Designer and 
+               reporting/insights team member at Versa AI.</p>
+            <a href="#" class="cta-button">Configure for Vinson</a>
+        </div>
+    </section>
+
+    <!-- Big Buy Button -->
+    <a href="https://www.apple.com/macbook-pro/" target="_blank" class="big-buy-button">
+        Buy this Macbook for Vinson
+    </a>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+
+        // Add interactive hover effects to spec cards
+        document.querySelectorAll('.spec-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.background = 'rgba(255, 255, 255, 0.08)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.background = 'rgba(255, 255, 255, 0.05)';
+            });
+        });
+    </script>
+</body>
+</html>
